@@ -8,6 +8,13 @@ import coursesRoutes from "./routes/courses.routes.js";
 const app = express();
 const port = 6767;
 
+app.use((req, res, next) => {
+  res.header("Access-Control-Allow-Origin", "*");
+  res.header("Access-Control-Allow-Methods", "GET,POST,PATCH,DELETE,OPTIONS");
+  res.header("Access-Control-Allow-Headers", "Content-Type");
+  next();
+});
+
 app.use(express.urlencoded({ extended: true }));
 app.use(express.json()); // parse JSON bodies
 
